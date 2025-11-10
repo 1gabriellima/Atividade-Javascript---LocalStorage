@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Eletrônicos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <input type="checkbox" id="theme-toggle" class="home-buttons">
+            <a class="home-buttons">MENU</a>
+            <a class="home-buttons">GALERIA</a>
+            <a class="home-buttons">SERVIÇOS</a>
+            <a class="home-buttons">SOBRE</a>
+            <a class="home-buttons">BLOG</a>
+        </nav>
+    </header>
+    
+    <section>
+        <div class="parent">
+            <div id="div1" class="products" onclick="abrirModal()"><img src="iphone.avif" alt=""></div>
+            <div id="div2" class="products" onclick="abrirModal()"><img src="iphone2.webp" alt=""></div>
+            <div id="div3" class="products" onclick="abrirModal()"><img src="iphone3.webp" alt=""></div>
+            <div id="div4" class="products" onclick="abrirModal()"><img src="iphone4.avif" alt=""></div>
+            <div id="div5" class="products" onclick="abrirModal()"><img src="samsung.avif" alt=""></div>
+            <div id="div6" class="products" onclick="abrirModal()"><img src="samsung2.png" alt=""></div>
+            <div id="div8" class="products" onclick="abrirModal()"><img src="ipad.jpeg" alt=""></div>
+            <div id="div7" class="products" onclick="abrirModal()"><img src="tablet.webp" alt=""></div>
+        </div>
+    </section>
+
+    <div id="modal-overlay" onclick="fecharModal()"></div>
+
+    <div id="modal">
+        <!-- Formulário -->
+        <div id="formulario">
+            <h2>Formulário de Cadastro</h2>
+            <form class="form-grid" id="meuFormulario" onsubmit="salvarDados(event)">
+                <div>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div>
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" id="endereco" name="endereco" required>
+                </div>
+
+                <div>
+                    <label for="telefone">Telefone:</label>
+                    <input type="text" id="telefone" name="telefone" maxlength="16" placeholder="(00) 0 0000-0000" required oninput="mascaraTelefone(this)">
+                </div>
+
+                <div>
+                    <label for="cpf">CPF:</label>
+                    <input type="text" id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00" required oninput="mascaraCpf(this)">
+                </div>
+
+                <div>
+                    <label for="idade">Idade:</label>
+                    <input type="number" id="idade" name="idade" required>
+                </div>
+
+                <div>
+                    <label for="rg">RG:</label>
+                    <input type="text" id="rg" name="rg" maxlength="12" placeholder="00.000.000-0" required oninput="mascaraRg(this)">
+                </div>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Dados Salvos -->
+        <div id="dadosSalvos" class="hidden">
+            <h2>Dados Cadastrados</h2>
+            <div class="dados-grid">
+                <label>Nome:</label>
+                <p id="exibir-nome"></p>
+
+                <label>Endereço:</label>
+                <p id="exibir-endereco"></p>
+
+                <label>Telefone:</label>
+                <p id="exibir-telefone"></p>
+
+                <label>CPF:</label>
+                <p id="exibir-cpf"></p>
+
+                <label>Idade:</label>
+                <p id="exibir-idade"></p>
+
+                <label>RG:</label>
+                <p id="exibir-rg"></p>
+            </div>
+            <button onclick="voltarFormulario()">Editar</button>
+            <button onclick="limparDados()">Limpar Dados</button>
+            <button onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
